@@ -1,0 +1,8 @@
+{
+  "_comment": "Known copies of the game, keyed by the SHA-256 of Dragonfall_Data/Managed/Assembly-CSharp.dll.",
+  "4557573aaf04ba9a0b1ba7bae1e332be71d9eed42d08f8cf36f810cb41e97d0f": {
+    "id": "steam-2.0.9",
+    "store": "steam",
+    "appid": "300550"
+  }
+}

@@ -1,6 +1,6 @@
 r"""hiddenrun.py - run the game on a private, invisible desktop, muted, and screenshot it.
 
-    py -3 tools\hiddenrun.py --prefs "Harebrained Schemes\Dragonfall" --pref Settings.IsFullScreen=0 --pref Settings.ResolutionFullScreen=0 --secs 300 --shot 60 --out work\run -- game\steam\Dragonfall.exe
+    py -3 tools\hiddenrun.py --prefs "Harebrained Schemes\Dragonfall" --pref Settings.IsFullScreen=0 --pref Settings.ResolutionFullScreen=0 --secs 300 --shot 60 --out work\run -- game\steam-2.0.9\Dragonfall.exe -force-d3d11
 
 Nothing appears on the real screens and focus is never taken. The game gets
 NR_MUTE=1 (netrecomp mutes its own audio session) and NR_INPUT (append commands

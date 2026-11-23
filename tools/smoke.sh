@@ -1,19 +1,27 @@
 #!/bin/sh
-# smoke2.sh REPO PREFSKEY EXE DATADIR NAME SECS SCALE
-# New Game script with every wait scaled by SCALE (load tolerance); once the log shows the
-# first map loading, in-game shots at +45/+75/+105 s. Prefs snapshot and restore.
+# smoke.sh REPO PREFSKEY EXE DATADIR NAME SECS SCALE
+# Plays tools/newgame-input.txt load-tolerantly: starts once the game log shows the main
+# menu, feeds one command at a time (its waits scaled by SCALE), and as soon as the log
+# shows the first map loading, stops and asks the game for screenshots at +45/+75/+105 s.
+# Prefs are snapshotted and put back.
 R=$1; KEY=$2; EXE=$3; DATA=$4; N=$5; S=$6; K=$7
 cd "$R" || exit 1
-W=$(cygpath -m "$R/work"); LOG="$R/game/$DATA/output_log.txt"
+W=$(cygpath -m "$R/work"); LOG="$R/game/$DATA/output_log.txt"; IN="work/${N}_input.txt"
 MSYS_NO_PATHCONV=1 reg export "HKCU\\Software\\$KEY" "work/${N}_prefs.reg" /y >/dev/null 2>&1 && had=1 || had=0
 rm -f "$LOG"
-awk -v k=$K '/^wait /{ printf "wait %d\n", $2*k; next } { print }' tools/newgame-input.txt > work/${N}_feed.txt
 (
-  # wait for the main menu (content packs listed), then feed the script
   until grep -q "FileLoader switching to project" "$LOG" 2>/dev/null; do sleep 2; done; sleep 20
-  cat work/${N}_feed.txt >> work/${N}_input.txt
+  while IFS= read -r l; do
+    l=${l%$'\r'}
+    grep -q "Load map file" "$LOG" && break
+    case "$l" in
+      "wait "*) sleep $(awk -v ms="${l#wait }" -v k=$K 'BEGIN { printf "%.1f", ms * k / 1000 }');;
+      "") ;;
+      *) echo "$l" >> "$IN";;
+    esac
+  done < tools/newgame-input.txt
   until grep -q "Load map file" "$LOG" 2>/dev/null; do sleep 2; done
-  for t in 45 30 30; do sleep $t; echo "shot $W/${N}_map$t$(date +%S).png" >> work/${N}_input.txt; done
+  for t in 45 75 105; do sleep 30; [ $t = 45 ] && sleep 15; echo "shot $W/${N}_map$t.png" >> "$IN"; done
 ) &
 FEED=$!
 py -3 tools/hiddenrun.py --prefs "$KEY" --pref Settings.IsFullScreen=0 --pref Settings.ResolutionFullScreen=0 \

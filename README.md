@@ -44,7 +44,7 @@ plays and its opening dialogue advances. Combat not reached yet.
 | Methods lifted to C | 98,416 of 98,417 (4,788 icalls, 450 of 451 P/Invokes) |
 | Generated C | compiles, 69 files, about 146 MB |
 | How far it plays | New Game to the first scene's opening dialogue |
-| Retest 2026-11-23 | netrecomp `sr-dfhk` a37c4dd (Chronicles/BATTLETECH runtime fixes, fail-closed network policy, Steam API off): New Game to the first scene's opening dialogue again ([screenshot](docs/screenshots/retest-sr-dfhk.png)) |
+| Retest 2026-11-23 | netrecomp `sr-dfhk` 01c987e (Chronicles/BATTLETECH runtime fixes, fail-closed network policy, Steam API off): New Game to the first scene's opening dialogue again, autosave in `work/userdata` ([screenshot](docs/screenshots/retest-sr-dfhk.png)) |
 
 It needed no runtime work beyond what Returns needed. Known gaps are in
 [docs/building.md](docs/building.md#runtime-notes); [ROADMAP.md](ROADMAP.md) is what comes next.

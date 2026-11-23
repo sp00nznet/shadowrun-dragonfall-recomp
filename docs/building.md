@@ -54,10 +54,10 @@ py -3 tools\hiddenrun.py --prefs "Harebrained Schemes\Dragonfall" --pref Setting
   for the run and put back afterwards.
 - Append commands to `work\run_input.txt` while it runs. `tools\newgame-input.txt` is the
   command list that goes from the main menu through character creation into the first scene
-  at 1280x720. `tools/smoke.sh` plays it load-tolerantly: it feeds the script once the main menu
-  is up (log marker), scales every wait (2.5x on a busy machine) and takes the game's own
-  screenshots once the first map has loaded:
-  `sh tools/smoke.sh "$PWD" "Harebrained Schemes\Dragonfall" game/steam-2.0.9/Dragonfall.exe steam-2.0.9/Dragonfall_Data run 600 2.5`
+  at 1280x720. `tools/smoke.sh` plays it load-tolerantly: it starts once the log shows the main menu,
+  feeds one command at a time with every wait scaled (2.5x on a busy machine), and has the
+  game screenshot itself once the first map loads:
+  `bash tools/smoke.sh "$PWD" "Harebrained Schemes\Dragonfall" game/steam-2.0.9/Dragonfall.exe steam-2.0.9/Dragonfall_Data run 600 2.5`
 
 ## Building from source
 

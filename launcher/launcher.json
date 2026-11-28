@@ -1,0 +1,26 @@
+{
+  "title": "Shadowrun: Dragonfall",
+  "repo": "sp00nznet/shadowrun-dragonfall-recomp",
+  "accent": "#2e8b57",
+  "note": {
+    "windows": "Your copy is copied into the build folder first (about 7 GB). Compiling mono.dll takes 10 to 20 minutes on a desktop. Python, the .NET 8 SDK, LLVM, Git and the Visual Studio Build Tools are installed if they are missing, and Windows asks for permission. Play with the Steam client running."
+  },
+  "game": {
+    "name": "Shadowrun: Dragonfall - Director's Cut (Steam)",
+    "files": [
+      "Dragonfall_Data/Managed/Assembly-CSharp.dll"
+    ],
+    "steam": "Shadowrun Dragonfall Director's Cut"
+  },
+  "setup": {
+    "windows": [
+      "cmd",
+      "/c",
+      "Setup.cmd",
+      "--yes",
+      "--game",
+      "{game}"
+    ]
+  },
+  "play": "Play *.cmd"
+}

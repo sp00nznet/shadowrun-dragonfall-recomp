@@ -58,7 +58,7 @@ Building by hand, usage and hidden-desktop test runs are in
 
 ## Status
 
-**v0.1.0-dev, pre-alpha.** In game: campaign select, difficulty, character
+**v0.1.0, pre-alpha.** In game: campaign select, difficulty, character
 creation, the Harfeld Manor briefing loads and autosaves, and the first scene
 plays and its opening dialogue advances. Combat not reached yet.
 
